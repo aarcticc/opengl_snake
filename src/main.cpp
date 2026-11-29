@@ -13,7 +13,7 @@ int main(void) {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     
-        GLFWwindow *window = glfwCreateWindow(640, 480, "gl", NULL, NULL);
+        GLFWwindow *window = glfwCreateWindow(640, 480, "snake", NULL, NULL);
         
         if (!window) { 
                 glfwTerminate(); return 1; 
@@ -21,10 +21,11 @@ int main(void) {
         
         glfwMakeContextCurrent(window);
         
-        int v = gladLoadGL(glfwGetProcAddress);
+        int init_gl = gladLoadGL(glfwGetProcAddress);
 
-        if (!v) { 
-                fprintf(stderr, "glad load failed\n"); return 1; 
+        if (!init_gl) { 
+                fprintf(stderr, "glad load failed\n"); 
+                return 1; 
         }
 
         while (!glfwWindowShouldClose(window)) {
