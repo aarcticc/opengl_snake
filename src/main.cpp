@@ -6,21 +6,25 @@
 #include <cmath>
 #include <vector>
 
+void error_callback(int error, const char* description) {
+        fprintf(stderr, "Error: %s\n", description);
+}
+
 int main(void) {
         if (!glfwInit()) return 1;
-    
+
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     
         GLFWwindow *window = glfwCreateWindow(640, 480, "snake", NULL, NULL);
-        
+
         if (!window) { 
                 glfwTerminate(); return 1; 
         }
-        
+
         glfwMakeContextCurrent(window);
-        
+
         int init_gl = gladLoadGL(glfwGetProcAddress);
 
         if (!init_gl) { 
