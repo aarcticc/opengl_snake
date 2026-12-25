@@ -17,7 +17,7 @@ file(GLOB_RECURSE PROJECT_CXX_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_
 add_executable(${PROJECT_NAME}
     ${PROJECT_C_SOURCES}
     ${PROJECT_CXX_SOURCES}
-)
+ "inc/backround.h")
 
 # Per-file standards (explicitly guards mixed C/C++ translation units in VS 2026)
 set_source_files_properties(${PROJECT_C_SOURCES} PROPERTIES LANGUAGE C)

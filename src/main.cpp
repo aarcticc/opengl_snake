@@ -6,6 +6,12 @@
 #include <cmath>
 #include <vector>
 
+#define M_PI 3.14159265359
+#define M_TWO_PI 6.28318530718
+
+#define WINDOW_WIDTH 640
+#define WINDOW_HEIGHT 480
+
 void error_callback(int error, const char* description) {
         fprintf(stderr, "Error: %s\n", description);
 }
@@ -17,7 +23,7 @@ int main(void) {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     
-        GLFWwindow *window = glfwCreateWindow(640, 480, "snake", NULL, NULL);
+        GLFWwindow *window = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "snake", NULL, NULL);
 
         if (!window) { 
                 glfwTerminate(); return 1; 
@@ -35,6 +41,7 @@ int main(void) {
         while (!glfwWindowShouldClose(window)) {
                 glClearColor(0.1f, 0.2f, 0.3f, 1.0f);
                 glClear(GL_COLOR_BUFFER_BIT);
+                
                 glfwSwapBuffers(window);
                 glfwPollEvents();
         }
